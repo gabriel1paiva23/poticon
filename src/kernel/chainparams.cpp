@@ -140,12 +140,10 @@ public:
         m_assumed_blockchain_size = 1;
         m_assumed_chain_state_size = 1;
 
-        genesis = CreatePoticonGenesis(1796515200, 0, 0x1e0ffff0, 1, 50 * COIN);
-        // TEMPORARIO: minera o genesis e imprime os valores
-        while (!CheckProofOfWork(genesis.GetHash(), genesis.nBits, consensus)) { ++genesis.nNonce; }
+        genesis = CreatePoticonGenesis(1796515200, 435732, 0x1e0ffff0, 1, 50 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
-        printf("POTICON_GENESIS nonce=%u hash=%s merkle=%s\n", genesis.nNonce, genesis.GetHash().ToString().c_str(), genesis.hashMerkleRoot.ToString().c_str());
-        std::exit(0);
+        assert(consensus.hashGenesisBlock == uint256{"0000018bc4481d1ecb6b8d2ecf1bbfab926f23d0df5ec4dea07f8adc3a72c570"});
+        assert(genesis.hashMerkleRoot == uint256{"ed4842f9bdb0dcc589002372f3c3a11e0646e8d370548c4fa473e9c437ca47cf"});
 
         // Note that of those which support the service bits prefix, most only support a subset of
         // possible options.
@@ -166,7 +164,7 @@ public:
         fDefaultConsistencyChecks = false;
         m_is_mockable_chain = false;
 
-        checkpointData = {};
+        checkpointData = {{{0, uint256{"0000018bc4481d1ecb6b8d2ecf1bbfab926f23d0df5ec4dea07f8adc3a72c570"}}}};
 
         m_assumeutxo_data = {};
 
