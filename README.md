@@ -1,11 +1,20 @@
 # Poticon (POT)
 
 Poticon é uma criptomoeda experimental criada a partir do Bitcoin Core v29.0
-(licença MIT). Usa prova de trabalho SHA-256d.
+(licença MIT), com prova de trabalho SHA-256d.
 
-> **Aviso:** projeto experimental e sem valor de mercado. Não guarde nada
-> que você não possa perder. Redes novas com pouco poder de mineração são
-> vulneráveis a ataques de 51%.
+> **Aviso:** projeto experimental, sem valor de mercado e sem garantias.
+> Não guarde nada que você não possa perder. Redes novas com pouco poder de
+> mineração são vulneráveis a ataques de 51%. Não existe venda nem pré-venda de POT.
+
+## Carteira web
+
+Carteira que roda no navegador (as chaves ficam só no seu aparelho):
+https://gabriel1paiva23.github.io/poticon-wallet/
+
+Ela gera 12 palavras de backup, cria endereços que começam com "P", mostra o
+saldo, recebe e envia POT, assinando as transações no próprio navegador. Para
+consultar saldo e enviar, ela precisa de um servidor ligado a um nó do Poticon.
 
 ## Parâmetros
 
@@ -15,9 +24,11 @@ Poticon é uma criptomoeda experimental criada a partir do Bitcoin Core v29.0
 | Algoritmo | SHA-256d |
 | Tempo entre blocos | 2,5 minutos |
 | Recompensa inicial | 50 POT |
+| Maturação da recompensa | 100 blocos |
 | Halving | a cada 1.000.000 blocos (cerca de 4,75 anos) |
-| Oferta máxima | cerca de 100 milhões de POT |
+| Emissão total prevista | cerca de 100 milhões de POT |
 | Ajuste de dificuldade | a cada 2016 blocos |
+| Dificuldade inicial | `0x1d0ffff0` |
 | Porta P2P / RPC | 29333 / 29332 |
 | Endereços | começam com "P" |
 | Bech32 | `pot` |
@@ -36,24 +47,38 @@ cmake -B build -DBUILD_GUI=OFF -DBUILD_TESTS=OFF -DBUILD_BENCH=OFF
 cmake --build build -j2
 ```
 
-## Rodar
+Os programas ficam em `build/bin`: `poticond` (nó) e `poticon-cli` (comandos).
+
+## Rodar um nó
 
 ```bash
 ./build/bin/poticond -daemon
 ./build/bin/poticon-cli getblockchaininfo
 ```
 
-Dados em `~/.poticon`. Para se conectar a outro nó:
+Os dados ficam em `~/.poticon`. Para se conectar a outro nó:
 
 ```bash
 ./build/bin/poticon-cli addnode IP:29333 add
 ```
 
+## Minerar
+
+O nó não tem minerador embutido. Para gerar blocos para um endereço seu:
+
+```bash
+./build/bin/poticon-cli createwallet minha
+ADDR=$(./build/bin/poticon-cli -rpcwallet=minha getnewaddress "" legacy)
+./build/bin/poticon-cli -rpcwallet=minha generatetoaddress 1 $ADDR 2000000000
+```
+
+Na dificuldade inicial, um núcleo de processador leva em média cerca de 7 minutos por bloco.
+
 ## Transparência
 
-- O bloco 1 foi minerado pelo criador do projeto (50 POT). Não há pré-mineração além disso.
+- Os blocos minerados até a divulgação pública foram minerados pelo criador do projeto.
 - Este repositório é um fork de [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin).
-  Todo o crédito do código base é dos colaboradores do Bitcoin Core.
+  O crédito pelo código base é dos colaboradores do Bitcoin Core.
 
 ## Licença
 
