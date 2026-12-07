@@ -1,79 +1,60 @@
-Bitcoin Core integration/staging tree
-=====================================
+# Poticon (POT)
 
-https://bitcoincore.org
+Poticon é uma criptomoeda experimental criada a partir do Bitcoin Core v29.0
+(licença MIT). Usa prova de trabalho SHA-256d.
 
-For an immediately usable, binary version of the Bitcoin Core software, see
-https://bitcoincore.org/en/download/.
+> **Aviso:** projeto experimental e sem valor de mercado. Não guarde nada
+> que você não possa perder. Redes novas com pouco poder de mineração são
+> vulneráveis a ataques de 51%.
 
-What is Bitcoin Core?
----------------------
+## Parâmetros
 
-Bitcoin Core connects to the Bitcoin peer-to-peer network to download and fully
-validate blocks and transactions. It also includes a wallet and graphical user
-interface, which can be optionally built.
+| Parâmetro | Valor |
+|---|---|
+| Ticker | POT |
+| Algoritmo | SHA-256d |
+| Tempo entre blocos | 2,5 minutos |
+| Recompensa inicial | 50 POT |
+| Halving | a cada 1.000.000 blocos (cerca de 4,75 anos) |
+| Oferta máxima | cerca de 100 milhões de POT |
+| Ajuste de dificuldade | a cada 2016 blocos |
+| Porta P2P / RPC | 29333 / 29332 |
+| Endereços | começam com "P" |
+| Bech32 | `pot` |
+| Bloco gênese | `0000000a695de38e09455455a9c6615bfc4c1b5fa1eb3de23358265c03d42ccd` |
 
-Further information about Bitcoin Core is available in the [doc folder](/doc).
+A recompensa do bloco gênese não é gastável (regra herdada do Bitcoin Core).
 
-License
--------
+## Compilar (Ubuntu / WSL)
 
-Bitcoin Core is released under the terms of the MIT license. See [COPYING](COPYING) for more
-information or see https://opensource.org/licenses/MIT.
+```bash
+sudo apt install -y build-essential cmake pkgconf python3 libevent-dev libboost-dev libsqlite3-dev git
+git clone https://github.com/gabriel1paiva23/poticon.git
+cd poticon
+git checkout poticon-main
+cmake -B build -DBUILD_GUI=OFF -DBUILD_TESTS=OFF -DBUILD_BENCH=OFF
+cmake --build build -j2
+```
 
-Development Process
--------------------
+## Rodar
 
-The `master` branch is regularly built (see `doc/build-*.md` for instructions) and tested, but it is not guaranteed to be
-completely stable. [Tags](https://github.com/bitcoin/bitcoin/tags) are created
-regularly from release branches to indicate new official, stable release versions of Bitcoin Core.
+```bash
+./build/bin/poticond -daemon
+./build/bin/poticon-cli getblockchaininfo
+```
 
-The https://github.com/bitcoin-core/gui repository is used exclusively for the
-development of the GUI. Its master branch is identical in all monotree
-repositories. Release branches and tags do not exist, so please do not fork
-that repository unless it is for development reasons.
+Dados em `~/.poticon`. Para se conectar a outro nó:
 
-The contribution workflow is described in [CONTRIBUTING.md](CONTRIBUTING.md)
-and useful hints for developers can be found in [doc/developer-notes.md](doc/developer-notes.md).
+```bash
+./build/bin/poticon-cli addnode IP:29333 add
+```
 
-Testing
--------
+## Transparência
 
-Testing and code review is the bottleneck for development; we get more pull
-requests than we can review and test on short notice. Please be patient and help out by testing
-other people's pull requests, and remember this is a security-critical project where any mistake might cost people
-lots of money.
+- O bloco 1 foi minerado pelo criador do projeto (50 POT). Não há pré-mineração além disso.
+- Este repositório é um fork de [bitcoin/bitcoin](https://github.com/bitcoin/bitcoin).
+  Todo o crédito do código base é dos colaboradores do Bitcoin Core.
 
-### Automated Testing
+## Licença
 
-Developers are strongly encouraged to write [unit tests](src/test/README.md) for new code, and to
-submit new unit tests for old code. Unit tests can be compiled and run
-(assuming they weren't disabled during the generation of the build system) with: `ctest`. Further details on running
-and extending unit tests can be found in [/src/test/README.md](/src/test/README.md).
-
-There are also [regression and integration tests](/test), written
-in Python.
-These tests can be run (if the [test dependencies](/test) are installed) with: `build/test/functional/test_runner.py`
-(assuming `build` is your build directory).
-
-The CI (Continuous Integration) systems make sure that every pull request is built for Windows, Linux, and macOS,
-and that unit/sanity tests are run automatically.
-
-### Manual Quality Assurance (QA) Testing
-
-Changes should be tested by somebody other than the developer who wrote the
-code. This is especially important for large or high-risk changes. It is useful
-to add a test plan to the pull request description if testing the changes is
-not straightforward.
-
-Translations
-------------
-
-Changes to translations as well as new translations can be submitted to
-[Bitcoin Core's Transifex page](https://www.transifex.com/bitcoin/bitcoin/).
-
-Translations are periodically pulled from Transifex and merged into the git repository. See the
-[translation process](doc/translation_process.md) for details on how this works.
-
-**Important**: We do not accept translation changes as GitHub pull requests because the next
-pull from Transifex would automatically overwrite them again.
+MIT, a mesma do Bitcoin Core (veja o arquivo `COPYING`).
