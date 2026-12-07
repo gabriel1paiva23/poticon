@@ -466,3 +466,11 @@ endif()
 if(BUILD_FUZZ_BINARY)
   add_subdirectory(test/fuzz)
 endif()
+
+# Poticon: nomes dos executaveis
+if(TARGET bitcoind)
+  set_target_properties(bitcoind PROPERTIES OUTPUT_NAME poticond)
+endif()
+if(TARGET bitcoin-cli)
+  set_target_properties(bitcoin-cli PROPERTIES OUTPUT_NAME poticon-cli)
+endif()
